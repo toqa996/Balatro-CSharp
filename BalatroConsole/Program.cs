@@ -22,10 +22,14 @@ foreach (Card card in hand.Cards)
 Console.WriteLine($"Deck: {deck.Cards.Count}");
 Console.WriteLine($"Hand: {hand.Cards.Count}");
 
-
+//Pair two cards
 PokerChecker pokerChecker = new PokerChecker();
-bool result = pokerChecker.HasPair(hand.Cards);
-Console.WriteLine(result);
+bool hasPair = pokerChecker.HasPair(hand.Cards);
+Console.WriteLine($"Pair: {hasPair}");
+
+//Three of a kind
+bool hasThree = pokerChecker.HasThreeOfAKind(hand.Cards);
+Console.WriteLine($"Three of a Kind: {hasThree}");
 
 
 
