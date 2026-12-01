@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BalatroConsole
 {
-     class Card
+    public class Card
     {
         public Suit Suit;
         public Rank Rank;

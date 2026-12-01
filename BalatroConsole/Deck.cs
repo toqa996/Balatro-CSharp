@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BalatroConsole
 {
-    class Deck
+   public class Deck
     {
         public List<Card> Cards = new List<Card>();
 

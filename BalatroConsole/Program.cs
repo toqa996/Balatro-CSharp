@@ -5,16 +5,27 @@ Hand hand = new Hand();
 
 deck.Shuffle();
 
-for(int i = 0; i < 5; i++)
+// Draw 5 cards
+for (int i = 0; i < 5; i++)
 {
-    Card card1 = deck.Draw();
-    hand.AddCard(card1);
+    Card card = deck.Draw();
+    hand.AddCard(card);
 }
-foreach(Card card in hand.Cards)
+
+// Print the player's cards
+foreach (Card card in hand.Cards)
 {
     Console.WriteLine($"{card.Suit} {card.Rank}");
 }
 
+// Print the number of cards
+Console.WriteLine($"Deck: {deck.Cards.Count}");
+Console.WriteLine($"Hand: {hand.Cards.Count}");
+
+
+PokerChecker pokerChecker = new PokerChecker();
+bool result = pokerChecker.HasPair(hand.Cards);
+Console.WriteLine(result);
 
 
 

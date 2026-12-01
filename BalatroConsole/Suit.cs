@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BalatroConsole
 {
-    enum Suit
+   public enum Suit
     {
         Hearts,
         Diamonds,
