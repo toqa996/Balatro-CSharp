@@ -41,5 +41,58 @@ namespace BalatroConsole
             }
             return hasThree;
         }
+
+        public bool HasFourOfAKind(List<Card> cards)
+        {
+            bool hasFour = false;
+            for(int i = 0; i < cards.Count; i++)
+            {
+                int count = 0 ;
+                for( int j = 0;  j < cards.Count; j++)
+                {
+                    if (cards[i].Rank == cards[j].Rank)
+                        count++;
+                }
+                if (count == 4)
+                {
+                    hasFour = true;
+                }
+            }
+            return hasFour;
+        }
+
+        public bool HasFullHouse(List<Card> cards)
+        {
+            bool hasFullHouse = false;
+            bool hasThree = false;
+            bool hasPair = false; 
+            for (int i = 0; i < cards.Count; i++)
+            {
+                int count = 0;
+                for( int j = 0;j < cards.Count; j++)
+                {
+                    if (cards[i].Rank == cards[j].Rank)
+                    {
+                        count++; 
+                    }
+                }
+                if(count == 3)
+                {
+                    hasThree = true;
+                }
+                if(count == 2)
+                {
+                    hasPair = true;
+                }
+
+            }
+
+            if(hasPair == true && hasThree == true)
+            {
+                hasFullHouse = true;
+            }
+
+            return hasFullHouse;
+        }
     }
 }
