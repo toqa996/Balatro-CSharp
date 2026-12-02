@@ -39,6 +39,10 @@ Console.WriteLine($"Four of a kind: {hasFour}");
 bool hasFullHouse = pokerChecker.HasFullHouse(hand.Cards);
 Console.WriteLine($"Full House: {hasFullHouse}");
 
-
+Card card1 = new Card(Suit.Hearts, Rank.King);
+hand.AddCard(card1);
+hand.SelectCard(card1);
+List<Card> playedCards = hand.RemoveSelectedCards();
 Console.WriteLine($"Cards: {hand.Cards.Count}");
 Console.WriteLine($"SelectedCards: {hand.SelectedCards.Count}");
+Console.WriteLine($"PlayedCards: {playedCards.Count}");
