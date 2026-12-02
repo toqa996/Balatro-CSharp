@@ -35,15 +35,10 @@ Console.WriteLine($"Three of a Kind: {hasThree}");
 bool hasFour = pokerChecker.HasFourOfAKind(hand.Cards);
 Console.WriteLine($"Four of a kind: {hasFour}");
 
+//Full House
+bool hasFullHouse = pokerChecker.HasFullHouse(hand.Cards);
+Console.WriteLine($"Full House: {hasFullHouse}");
 
-List<Card> cards = new List<Card>()
-{
-    new Card(Suit.Hearts, Rank.King),
-    new Card(Suit.Spades, Rank.King),
-    new Card(Suit.Diamonds, Rank.King),
-    new Card(Suit.Clubs, Rank.Two),
-    new Card(Suit.Hearts, Rank.Seven)
-};
-PokerChecker pokerChecker1 = new PokerChecker();
-bool hasFullHouse = pokerChecker1.HasFullHouse(cards);
-Console.WriteLine(hasFullHouse);
+
+Console.WriteLine($"Cards: {hand.Cards.Count}");
+Console.WriteLine($"SelectedCards: {hand.SelectedCards.Count}");

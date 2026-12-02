@@ -25,6 +25,11 @@ namespace BalatroConsole
             }
         }
 
+        public void DeselectCard(Card card)
+        {
+            SelectedCards.Remove(card);
+        }
+
 
     }
 }
