@@ -10,7 +10,21 @@ namespace BalatroConsole
 
         public void AddCard(Card card)
         {
+            // Add a card to the hand 
             Cards.Add(card);
         }
+
+        public List<Card> SelectedCards = new List<Card> ();
+
+        public void SelectCard(Card card)
+        {
+           // for not to select the same card
+            if (Cards.Contains(card) && !SelectedCards.Contains(card))
+            {
+                SelectedCards.Add(card);
+            }
+        }
+
+
     }
 }
