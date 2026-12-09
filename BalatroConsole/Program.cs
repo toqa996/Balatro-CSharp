@@ -1,44 +1,38 @@
-﻿using BalatroConsole;
+﻿
+using BalatroConsole;
+Console.OutputEncoding = System.Text.Encoding.UTF8;
 
+// Create and shuffle deck
 Deck deck = new Deck();
-Hand hand = new Hand();
-
 deck.Shuffle();
 
-// Draw 5 cards
-for (int i = 0; i < 5; i++)
+// Create round and fill player's hand
+Round round = new Round(deck);
+round.FillHand();
+
+// Display player's cards
+Console.WriteLine("Your cards:");
+
+foreach (Card card in round.hand.Cards)
 {
-    Card card = deck.Draw();
-    hand.AddCard(card);
+    Console.WriteLine(card.GetDisplayName());
 }
 
-// Print the player's cards
-foreach (Card card in hand.Cards)
-{
-    Console.WriteLine($"{card.Suit} {card.Rank}");
-}
-
-// Print the number of cards
-Console.WriteLine($"Deck: {deck.Cards.Count}");
-Console.WriteLine($"Hand: {hand.Cards.Count}");
-
-//Pair two cards
+// Check poker combinations
 PokerChecker pokerChecker = new PokerChecker();
-bool hasPair = pokerChecker.HasPair(hand.Cards);
-Console.WriteLine($"Pair: {hasPair}");
 
-//Three of a kind
-bool hasThree = pokerChecker.HasThreeOfAKind(hand.Cards);
-Console.WriteLine($"Three of a Kind: {hasThree}");
+Console.WriteLine($"Pair: {pokerChecker.HasPair(round.hand.Cards)}");
+Console.WriteLine($"Three of a Kind: {pokerChecker.HasThreeOfAKind(round.hand.Cards)}");
+Console.WriteLine($"Four of a Kind: {pokerChecker.HasFourOfAKind(round.hand.Cards)}");
+Console.WriteLine($"Full House: {pokerChecker.HasFullHouse(round.hand.Cards)}");
 
-//Has four of a kind
-bool hasFour = pokerChecker.HasFourOfAKind(hand.Cards);
-Console.WriteLine($"Four of a kind: {hasFour}");
+// Select the first two cards
+round.hand.SelectCard(round.hand.Cards[0]);
+round.hand.SelectCard(round.hand.Cards[1]);
 
-//Full House
-bool hasFullHouse = pokerChecker.HasFullHouse(hand.Cards);
-Console.WriteLine($"Full House: {hasFullHouse}");
+// Play selected cards
+round.PlayHand();
 
-
-
-
+// Display score and remaining cards
+Console.WriteLine($"Total Score: {round.TotalScore}");
+Console.WriteLine($"Hand Cards: {round.hand.Cards.Count}");
