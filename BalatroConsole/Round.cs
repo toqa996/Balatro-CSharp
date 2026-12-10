@@ -31,8 +31,10 @@ namespace BalatroConsole
         public void PlayHand()
         {
             List<Card> playedCards = hand.RemoveSelectedCards();
+            PokerChecker pokerChecker1 = new PokerChecker();
+            string handType = pokerChecker1.GetHandType(playedCards);
 
-            int points = scoreCalculator.CalculateTotalPoints(playedCards);
+            int points = scoreCalculator.CalculateFinalScore(playedCards , handType);
 
             TotalScore += points;
 

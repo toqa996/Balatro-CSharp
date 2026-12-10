@@ -94,5 +94,23 @@ namespace BalatroConsole
 
             return hasFullHouse;
         }
+
+        public string GetHandType(List<Card> cards)
+        {
+            if (HasThreeOfAKind(cards) == true)
+            {
+                return "Three of a Kind";
+            } 
+            else if(HasPair(cards) == true)
+            {
+                return "Pair";
+
+            }
+            else
+            {
+                return "High Card";
+            }
+            
+        }
     }
 }

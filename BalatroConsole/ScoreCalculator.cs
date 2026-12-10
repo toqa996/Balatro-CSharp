@@ -33,5 +33,47 @@ namespace BalatroConsole
             }
             return totalPoints;
         }
+        public int GetBasePoints(string handtype)
+        {
+           if (handtype == "High Card")
+            {
+                return 5;
+            }
+           else if(handtype == "Pair")
+            {
+                return 10;
+            }
+           else if (handtype == "Three of a Kind")
+            {
+                return 30;
+            }
+            return 0;
+        }
+
+        public int GetMultiplier(string handtype)
+        {
+            if(handtype == "High Card")
+            {
+                return 1;
+            }
+            else if( handtype == "Pair")
+            {
+                return 2;
+            }
+            else if(handtype == "Three of a Kind")
+            {
+                return 3;
+            }
+            return 1;
+        }
+        public int CalculateFinalScore(List<Card> cards , string handType)
+        {
+            int cardPoints = CalculateTotalPoints(cards);
+            int basePoints = GetBasePoints(handType);
+            int multiplier = GetMultiplier(handType);
+            int finalScore = ( cardPoints + basePoints) * multiplier;
+            return finalScore;
+        }
+
     }
 }
