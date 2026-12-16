@@ -30,6 +30,18 @@ Console.WriteLine($"Full House: {pokerChecker.HasFullHouse(round.hand.Cards)}");
 round.hand.SelectCard(round.hand.Cards[0]);
 round.hand.SelectCard(round.hand.Cards[1]);
 
+Console.WriteLine("Selected cards:");
+
+foreach (Card card in round.hand.SelectedCards)
+{
+    Console.WriteLine(card.GetDisplayName());
+}
+
+
+string handType = pokerChecker.GetHandType(round.hand.SelectedCards);
+
+Console.WriteLine($"Hand Type: {handType}");
+
 // Play selected cards
 round.PlayHand();
 
@@ -38,27 +50,3 @@ Console.WriteLine($"Total Score: {round.TotalScore}");
 Console.WriteLine($"Hand Cards: {round.hand.Cards.Count}");
 
 
-string handType = pokerChecker.GetHandType(round.hand.Cards);
-Console.WriteLine(handType);
-
-Deck deck1 = new Deck();
-
-Round round1 = new Round(deck1);
-
-// Create two Kings
-Card card1 = new Card(Suit.Hearts, Rank.King);
-Card card2 = new Card(Suit.Spades, Rank.King);
-
-// Add cards to player's hand
-round1.hand.AddCard(card1);
-round1.hand.AddCard(card2);
-
-// Select the two cards
-round1.hand.SelectCard(card1);
-round1.hand.SelectCard(card2);
-
-// Play the cards
-round1.PlayHand();
-
-// Print final score
-Console.WriteLine($"Total Score: {round1.TotalScore}");

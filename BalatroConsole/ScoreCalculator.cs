@@ -39,7 +39,7 @@ namespace BalatroConsole
             {
                 return 5;
             }
-           else if(handtype == "Pair")
+           else if (handtype == "Pair")
             {
                 return 10;
             }
