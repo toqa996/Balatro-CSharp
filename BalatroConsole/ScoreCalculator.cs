@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BalatroConsole
 {
-    internal class ScoreCalculator
+    public class ScoreCalculator
     {
         public int GetCardPoints(Card card)
         {
@@ -33,6 +33,7 @@ namespace BalatroConsole
             }
             return totalPoints;
         }
+
         public int GetBasePoints(string handtype)
         {
            if (handtype == "High Card")

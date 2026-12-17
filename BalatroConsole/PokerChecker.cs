@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BalatroConsole
 {
-     class PokerChecker
+    public class PokerChecker
     {
         public bool HasPair(List<Card> cards)
         {
@@ -104,7 +104,6 @@ namespace BalatroConsole
             else if(HasPair(cards) == true)
             {
                 return "Pair";
-
             }
             else
             {
